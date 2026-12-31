@@ -1,35 +1,78 @@
 @import "tailwindcss";
+@import "./theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--theme-background);
+  --foreground: var(--theme-text);
+  color-scheme: only light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-active: var(--theme-primary-active);
+  --color-secondary: var(--theme-secondary);
+  --color-secondary-hover: var(--theme-secondary-hover);
+  --color-secondary-active: var(--theme-secondary-active);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-muted: var(--theme-text-muted);
+  --color-border: var(--theme-border);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-error: var(--theme-error);
+  --color-info: var(--theme-info);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  color-scheme: only light;
+}
+
+input,
+textarea,
+select,
+button {
+  color-scheme: only light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    background-color: var(--theme-background);
+    color: var(--theme-text);
+    color-scheme: only light;
+  }
 }
 
 /* Custom centered headline style to match provided design */
 .egDqYs {
   position: relative;
   margin: 0;
-  color: rgb(56, 178, 172);
+  color: var(--theme-focus-ring);
   font-weight: 700;
   text-align: center;
 }
@@ -58,36 +101,38 @@ body {
 }
 
 /* --- Responsive base rules --- */
-/* Make media and embeds scale to container */
-img, picture, video, iframe {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
+@layer base {
+  /* Make media and embeds scale to container */
+  img, picture, video, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
 
-/* Responsive container utility (works alongside Tailwind container) */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  margin-left: auto;
-  margin-right: auto;
-}
+  /* Responsive container utility (works alongside Tailwind container) */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-/* Fluid typography */
-body {
-  font-size: clamp(14px, 1.6vw, 18px);
-}
+  /* Fluid typography */
+  body {
+    font-size: clamp(14px, 1.6vw, 18px);
+  }
 
-h1 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); line-height: 1.1; }
-h2 { font-size: clamp(1.25rem, 2.6vw, 2rem); }
-h3 { font-size: clamp(1.1rem, 2.0vw, 1.5rem); }
+  h1 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); line-height: 1.1; }
+  h2 { font-size: clamp(1.25rem, 2.6vw, 2rem); }
+  h3 { font-size: clamp(1.1rem, 2.0vw, 1.5rem); }
 
-/* Ensure interactive elements have adequate hit area on small screens */
-button, a[class*="btn"], .btn {
-  min-height: 40px;
-  min-width: 40px;
+  /* Ensure interactive elements have adequate hit area on small screens */
+  button, a[class*="btn"], .btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
 }
 
 /* Fix for any overflow from long unbroken text/content */
@@ -101,4 +146,73 @@ button, a[class*="btn"], .btn {
   text-align: center;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Home page mobile polish. Everything here is scoped below the first
+   Tailwind breakpoint so the existing tablet/desktop composition is kept. */
+@media (max-width: 639px) {
+  .home-page {
+    overflow-x: clip;
+  }
+
+  .home-page h1,
+  .home-page h2,
+  .home-page h3,
+  .home-page p {
+    overflow-wrap: anywhere;
+  }
+
+  .home-page h2 {
+    text-wrap: balance;
+  }
+
+  .home-page button,
+  .home-page a {
+    min-height: 44px;
+  }
+
+  .home-page [class*="overflow-x-auto"] {
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* VendorFlow page sizing & mobile polish */
+.vendorflow-page {
+  font-size: 15px;
+}
+
+.vendorflow-page button {
+  min-height: 0;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .vendorflow-page h1,
+  .vendorflow-page h2,
+  .vendorflow-page h3,
+  .vendorflow-page p {
+    overflow-wrap: anywhere;
+  }
+
+  .vendorflow-page [class*="overflow-x-auto"] {
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after,
+  .vendorflow-page *,
+  .vendorflow-page *::before,
+  .vendorflow-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

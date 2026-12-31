@@ -1,0 +1,108 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  max-width: 1152px;
+  padding: 36px 20px;
+  margin: auto;
+  font-family: system-ui, sans-serif;
+  color: var(--theme-surface-dark);
+}
+
+@media (min-width: 768px) {
+  .layout { padding-inline: 40px; }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 48px;
+    padding-block: 56px;
+  }
+}
+
+.recipient {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.panel {
+  padding: 28px;
+  border: 1px solid #dbe4f3;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 30px rgb(9 34 87 / 6%);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #becce1;
+  background: white;
+  color: #0f1c38;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.panel textarea {
+  display: block;
+  resize: vertical;
+}
+
+.panel [aria-invalid="true"] { border-color: #be123c; }
+.error { color: #be123c; font-size: 13px; font-weight: 500; }
+
+.panel :focus-visible {
+  outline: 3px solid var(--theme-info);
+  outline-offset: 2px;
+}
+
+.panel button { cursor: pointer; }
+
+.primary, .secondary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.primary {
+  background: var(--theme-primary);
+  color: white;
+}
+
+.primary:hover { background: var(--theme-primary-hover); }
+.secondary { border: 1px solid #becce1; }
+.secondary:hover { background: #eff6ff; }
+
+@media (max-width: 639px) {
+  .panel { padding: 18px 14px; }
+  .fields { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .primary, .secondary { width: 100%; }
+}

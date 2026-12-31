@@ -1,0 +1,24 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
+import { Fredoka } from "next/font/google";
+import Link from "next/link";
+import ProductFaqSection from "../../common/ProductFaqSection";
+
+const heroFont = Fredoka({ subsets: ["latin"], weight: ["600", "700"] });
+const faqs = [
+  { question: "How are schools and users organized?", answer: "A Super Admin creates and manages schools. Each Principal uses credentials created during onboarding and can access only their assigned school’s information." },
+  { question: "What can the Super Admin manage?", answer: "The Super Admin dashboard provides central school management, including adding schools, viewing existing schools, and managing school-level details." },
+  { question: "What records can Principals manage?", answer: "Principals can manage teachers, students, and staff with dedicated listing tables and forms for personal, professional, academic, contact, and administrative details." },
+  { question: "Which academic and administrative modules are presented?", answer: "The deployed product presents student admissions and records, fees, exams and results, attendance, timetables, multi-branch administration, and staff/payroll tools." },
+  { question: "Can I explore the deployed school system?", answer: "Yes. Open the live school portal from the hero preview or the final link on this page." },
+];
+
+export default function SchoolManagementFaqAndCta() {
+  const reduceMotion = useReducedMotion();
+  return <>
+    <ProductFaqSection id="faq" eyebrow="Got questions?" title="Frequently Asked" highlight="Questions." description="Answers about school onboarding, role access, student and staff records, and the school ERP modules." faqs={faqs} quickHighlights={[{ question: "Can one Principal access multiple schools?", answer: "Principal access is scoped to the assigned school." }, { question: "How are school records managed?", answer: "Dedicated forms and tables keep information structured by record type." }]} floatingBits={[{ text: "ERP", x: "7%", y: "16%", delay: 0 }, { text: "01", x: "90%", y: "20%", delay: 1.1 }, { text: "{ }", x: "93%", y: "70%", delay: 0.6 }, { text: "✦", x: "5%", y: "78%", delay: 1.6 }]} />
+    <section className="relative w-full overflow-hidden bg-white px-4 pb-12 pt-4 sm:px-6 sm:pb-16 sm:pt-6 lg:px-10"><div className="mx-auto max-w-[1440px]"><motion.div initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.55 }} className="relative overflow-hidden rounded-3xl border-2 border-blue-500/25 bg-[linear-gradient(145deg,#020617_0%,#0a1a3f_55%,#0f295c_100%)] px-5 py-10 text-center text-white shadow-[0_24px_65px_rgba(2,6,23,0.18)] sm:px-10 sm:py-14"><div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-56 w-[480px] -translate-x-1/2 rounded-full bg-sky-400/20 blur-[110px]" /><div aria-hidden className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full border-[24px] border-sky-400/10" /><div className="relative z-10 mx-auto max-w-2xl"><span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-white/[0.06] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 sm:text-xs"><Sparkles className="h-3.5 w-3.5 text-amber-300" /> Get Started</span><h2 className={`${heroFont.className} mt-3 font-bold tracking-tight text-white`} style={{ fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)" }}>Ready to Connect Your <span className="bg-gradient-to-r from-sky-200 via-cyan-300 to-emerald-200 bg-clip-text text-transparent">School Operations?</span></h2><p className="mt-3 text-sm leading-relaxed text-blue-100/85 sm:text-[15px]">Explore a school ERP built to bring school administration, people records, and academic workflows into one connected platform.</p><div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"><Link href="/demo" className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-6 py-2.5 text-sm font-bold text-white shadow-[0_14px_35px_rgba(37,99,235,0.4)] transition hover:-translate-y-0.5"><span>Request a Demo</span><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link><Link href="/connect" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.08] px-6 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.14]"><MessageCircle className="h-4 w-4" /><span>Connect in Chat</span></Link></div></div></motion.div></div></section>
+  </>;
+}

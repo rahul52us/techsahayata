@@ -1,0 +1,22 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, BriefcaseBusiness, Headset, Settings2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import SectionHeading from "../../common/SectionHeading";
+
+const roles = [
+  { id: "sales", label: "Sales & Travel Consultants", icon: BriefcaseBusiness, title: "Keep enquiry follow-up moving", description: "Capture trip requirements, keep ownership visible, and guide leads through the sales pipeline toward a quote.", tasks: ["Add and search leads", "Assign an enquiry to a teammate", "Track quote and conversion stages"] },
+  { id: "operations", label: "Travel Operations", icon: Headset, title: "Keep trip content close to the lead", description: "Manage hotels, sightseeing, and packages so the team can organize options around a traveller’s destination.", tasks: ["Maintain hotel records by city", "Manage sightseeing by destination", "Keep package details available"] },
+  { id: "admins", label: "CRM Administrators", icon: Settings2, title: "Configure the workspace and documents", description: "Manage user accounts, outgoing email, PDF templates, and application settings used across the travel workspace.", tasks: ["Manage accounts and roles", "Configure SMTP email settings", "Maintain PDF templates and terms"] },
+];
+
+export default function TravelCRMTeams() {
+  const [activeId, setActiveId] = useState(roles[0].id);
+  const reduceMotion = useReducedMotion();
+  const active = roles.find((role) => role.id === activeId) ?? roles[0];
+  return <section id="teams" className="relative w-full scroll-mt-20 overflow-hidden bg-gradient-to-b from-[#f3fbfa] via-white to-[#fffdfa] px-4 py-12 sm:px-6 sm:py-16 lg:px-10"><div aria-hidden className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-cyan-200/25 blur-3xl" /><div className="relative mx-auto max-w-[1280px]"><SectionHeading size="compact" eyebrow="Team Workspaces" title="Keep sales, operations, and" highlight="admins in sync." description="Give each part of the travel team a focused view of the leads, trip content, and workspace controls they handle." />
+    <div className="mt-8 grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_-24px_rgba(13,148,136,0.2)] lg:grid-cols-[0.85fr_1.15fr]"><div className="border-b border-slate-200 bg-slate-50/70 p-3 lg:border-b-0 lg:border-r lg:p-5"><p className="px-2 pb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Choose a team view</p>{roles.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => setActiveId(id)} type="button" aria-pressed={activeId === id} className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs font-bold transition ${activeId === id ? "bg-gradient-to-r from-teal-700 to-cyan-600 text-white shadow-md" : "text-slate-600 hover:bg-white hover:text-teal-700"}`}><span className={`flex h-8 w-8 items-center justify-center rounded-lg ${activeId === id ? "bg-white/15" : "bg-teal-50 text-teal-700"}`}><Icon className="h-4 w-4" /></span>{label}<span className="ml-auto text-[10px] opacity-70">→</span></button>)}</div><div className="min-h-[280px] p-5 sm:p-7"><AnimatePresence mode="wait"><motion.div key={active.id} initial={reduceMotion ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={reduceMotion ? undefined : { opacity: 0, x: -5 }} transition={{ duration: 0.22 }}><span className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-teal-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal-800"><ShieldCheck className="h-3 w-3" /> {active.label}</span><h3 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{active.title}</h3><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">{active.description}</p><div className="mt-5 grid gap-2 sm:grid-cols-3">{active.tasks.map((task, i) => <div key={task} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><span className="font-mono text-[10px] font-bold text-teal-700">0{i + 1}</span><p className="mt-2 text-xs font-semibold leading-relaxed text-slate-700">{task}</p></div>)}</div><Link href="/demo" className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-teal-800 hover:text-teal-950">See how teams can use TravelCRM <ArrowRight className="h-3.5 w-3.5" /></Link></motion.div></AnimatePresence></div></div>
+  </div></section>;
+}

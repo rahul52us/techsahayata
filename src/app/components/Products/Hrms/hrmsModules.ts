@@ -1,0 +1,91 @@
+import {
+  CalendarDays, CalendarRange, ChartColumn, Clock3, ContactRound, FileText,
+  Laptop, ListChecks, NotebookPen, ShieldCheck, SlidersHorizontal, TreePalm,
+} from "lucide-react";
+
+export const hrmsModules = [
+  {
+    id: "employees", name: "Employee management", icon: ContactRound,
+    title: "Find people and their reporting lines",
+    description: "Look up a colleague by name or employee code, check who they report to and see which team and office they belong to.",
+    features: ["Employee profiles", "Organization chart", "Assignment history"],
+    alt: "Employee directory showing departments, locations, managers and account status",
+  },
+  {
+    id: "onboarding", name: "Onboarding", icon: ListChecks,
+    title: "Track each new hire’s first steps",
+    description: "Assign a joining checklist, collect documents and see which tasks still need attention from the new hire, their manager or HR.",
+    features: ["Checklist templates", "Document review", "Policy acknowledgements"],
+    alt: "Onboarding checklists with joining dates, required tasks and completion status",
+  },
+  {
+    id: "attendance", name: "Attendance", icon: Clock3,
+    title: "Spot missed punches before payroll",
+    description: "Compare each shift with the first punch in and final punch out. Review missing entries, late arrivals and corrections in the daily register.",
+    features: ["Office geofencing", "Punch corrections", "Overtime review"],
+    alt: "Daily register with employee shifts, attendance totals and exceptions",
+  },
+  {
+    id: "leaves", name: "Leave management", icon: TreePalm,
+    title: "Manage time off and balances",
+    description: "Set the rules for each leave type. Employees can check their balance and request leave, work from home or compensatory time off.",
+    features: ["Approval levels", "Carry-forward rules", "Leave encashment"],
+    alt: "Leave types showing casual, sick and earned leave with paid and half-day settings",
+  },
+  {
+    id: "policies", name: "Workforce policies", icon: SlidersHorizontal,
+    title: "Apply the right rules to each team",
+    description: "Set company defaults and assign exceptions by location, department, team or employee. Check which policy applied on a past date.",
+    features: ["Policy versions", "Coverage checks", "Audit history"],
+    alt: "Workforce policy list showing published versions, effective dates and assignments",
+  },
+  {
+    id: "shifts", name: "Shift management", icon: CalendarRange,
+    title: "Set working hours across locations",
+    description: "Define day and overnight schedules with local start times, unpaid breaks and weekly days off. Reuse templates across teams.",
+    features: ["Time zones", "Saturday rules", "Overnight shifts"],
+    alt: "Shift templates listing hours, time zones, working days and published versions",
+  },
+  {
+    id: "timesheets", name: "Timesheets", icon: NotebookPen,
+    title: "See where project hours go",
+    description: "Employees log time against assigned projects and activities. Managers can compare recorded hours with expected hours and review shortfalls.",
+    features: ["Daily entries", "Manager approvals", "Project reports"],
+    alt: "Timesheet register comparing required and logged hours, shortfalls and submission status",
+  },
+  {
+    id: "payslips", name: "Payroll", icon: FileText,
+    title: "From attendance to monthly payslips",
+    description: "Review attendance inputs, apply salary structures and finalize the payroll run. Employees can download their own payslips by month.",
+    features: ["Salary components", "Deductions", "PDF payslips"],
+    alt: "Employee payslip history with monthly earnings, deductions, reimbursements and net pay",
+  },
+  {
+    id: "assets", name: "Asset management", icon: Laptop,
+    title: "Know who has each device",
+    description: "Check an asset’s location and custodian, record a handover and follow the device through repairs, return or retirement.",
+    features: ["Inventory tags", "Employee handovers", "Exit clearances"],
+    alt: "Asset inventory with equipment tags, locations, custodians and issue status",
+  },
+  {
+    id: "permissions", name: "Roles & permissions", icon: ShieldCheck,
+    title: "Delegate work without changing titles",
+    description: "Set access by role and grant individual exceptions. Give someone additional responsibilities without changing their reporting manager.",
+    features: ["Role defaults", "Access roles", "Individual overrides"],
+    alt: "Permissions matrix with company-wide role defaults and individual access controls",
+  },
+  {
+    id: "calendar", name: "Calendar", icon: CalendarDays,
+    title: "Plan around leave and remote work",
+    description: "See holidays, weekly days off and approved requests together. Open a day in the planner to check attendance or fill in a timesheet.",
+    features: ["Personal planner", "Team calendar", "Daily timesheets"],
+    alt: "Workforce planner showing leave, work from home and weekly days off",
+  },
+  {
+    id: "reports", name: "Reports", icon: ChartColumn,
+    title: "Check the numbers behind payroll",
+    description: "Review monthly attendance, payable days and exceptions for the employees in your scope. Filter by team, location or manager before exporting.",
+    features: ["Monthly attendance", "Exception reports", "CSV and Excel exports"],
+    alt: "Monthly attendance report with work assignments, payable days, absences and overtime",
+  },
+];

@@ -57,15 +57,15 @@ const TagNav: React.FC<TagNavProps> = ({ items }) => {
   };
 
   return (
-    <nav className="flex flex-wrap justify-center gap-3 py-10">
+    <nav className="flex flex-wrap justify-center gap-3 py-6">
       {items.map((item) => (
         <button
           key={item.target}
           onClick={() => scrollToSection(item.target)}
-          className={`px-5 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all duration-300 border-2 ${
+          className={`px-5 py-2.5 rounded-2xl text-sm md:text-base font-black transition-all duration-300 border-2 ${
             activeTag === item.target
-              ? "bg-[#097899] text-white border-[#097899] shadow-[0_10px_20px_rgba(9,120,153,0.3)] scale-105"
-              : "bg-white text-gray-600 border-gray-100 hover:border-[#097899]/30 hover:bg-[#097899]/5 hover:text-[#097899]"
+              ? "bg-amber-400 text-amber-950 border-amber-200 shadow-[0_6px_0_var(--theme-literal-rgba-180-83-9-1)] scale-105 -translate-y-0.5"
+              : "bg-[var(--theme-surface-dark)] text-amber-100/80 border-amber-900/60 hover:border-amber-400 hover:text-amber-400 hover:bg-[var(--theme-surface-dark-hover)] shadow-[0_4px_0_var(--theme-literal-rgba-120-53-15-0p6)]"
           }`}
         >
           {item.label}
