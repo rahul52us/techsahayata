@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import ContactFaqSpotlight from "@/app/components/Contact/ContactFaqSpotlight";
 import ContactHeroAndForm from "@/app/components/Contact/ContactHeroAndForm";
+import { buildPageMetadata } from "@/app/components/utils/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Connect — TechSahayata",
   description:
     "Interactive assistant channel for platform walkthroughs, AI & web architecture discussions, and technical collaborations.",
-};
+  path: "/connect",
+  keywords: ["Connect TechSahayata", "Platform Demo", "Walkthrough", "AI Consultation"],
+});
 
 export default function ConnectPage() {
   return (

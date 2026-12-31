@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "../../components/utils/seo";
 import TravelCRMArchitecture from "../../components/Products/TravelCRM/TravelCRMArchitecture";
 import TravelCRMFaqAndCta from "../../components/Products/TravelCRM/TravelCRMFaqAndCta";
 import TravelCRMFlow from "../../components/Products/TravelCRM/TravelCRMFlow";
@@ -8,11 +9,13 @@ import TravelCRMProblemSolution from "../../components/Products/TravelCRM/Travel
 import TravelCRMSubNav from "../../components/Products/TravelCRM/TravelCRMSubNav";
 import TravelCRMTeams from "../../components/Products/TravelCRM/TravelCRMTeams";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "TravelCRM | Travel Agency CRM & Itinerary Management | TechSahayata",
   description:
     "Manage travel enquiries, lead stages, hotels, sightseeing, packages, quotations, and itinerary PDFs in one travel CRM.",
-};
+  path: "/platforms/travel-management-crm",
+  keywords: ["TravelCRM", "Travel Agency CRM", "Itinerary Management", "Travel Quotations", "TechSahayata"],
+});
 
 export default function TravelCRMPage() {
   return (

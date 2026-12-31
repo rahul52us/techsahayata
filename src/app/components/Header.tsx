@@ -370,7 +370,7 @@ export default function Header() {
   return (
     <div className="w-full">
       {/* ==================== STRIPE-INSPIRED LIGHT HERO + LAYERED UI COLLAGE ==================== */}
-      <section className="relative overflow-hidden bg-white pb-24 pt-6 sm:pb-32 sm:pt-10">
+      <section className="relative overflow-hidden bg-white pb-16 pt-8 sm:pb-28 sm:pt-12">
         {/* Crisp Architectural Grid */}
         <div
           aria-hidden
@@ -398,10 +398,10 @@ export default function Header() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 rounded-full border border-indigo-200/90 bg-gradient-to-r from-indigo-50/90 via-white to-cyan-50/90 px-4 py-1.5 shadow-sm backdrop-blur-md"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-indigo-200/90 bg-gradient-to-r from-indigo-50/90 via-white to-cyan-50/90 px-3.5 py-1 shadow-sm backdrop-blur-md sm:px-4 sm:py-1.5"
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-indigo-600 shadow-[0_0_8px_#4f46e5]" />
-              <span className="font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-wider text-slate-800">
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-indigo-600 shadow-[0_0_8px_#4f46e5]" />
+              <span className="font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-wider text-slate-800 sm:text-[11px]">
                 Personal Tech Lab · Full-Stack &amp; AI
               </span>
             </motion.div>
@@ -410,7 +410,7 @@ export default function Header() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="mt-6 font-[family-name:var(--font-heading)] text-4xl font-bold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[3.9rem] lg:leading-[1.06]"
+              className="mt-5 font-[family-name:var(--font-heading)] text-[2.15rem] font-bold leading-[1.12] tracking-[-0.03em] text-slate-950 sm:mt-6 sm:text-5xl lg:text-[3.9rem] lg:leading-[1.06]"
             >
               Building practical{" "}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
@@ -461,11 +461,11 @@ export default function Header() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
+              className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3.5 lg:justify-start"
             >
               <Link
                 href="/platforms"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(79,70,229,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-10px_rgba(79,70,229,0.7)]"
+                className="group inline-flex w-full max-w-[270px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(79,70,229,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-10px_rgba(79,70,229,0.7)] sm:w-auto sm:max-w-none"
               >
                 Explore Platforms
                 <ArrowRight
@@ -475,7 +475,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/platforms/websites"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300/90 bg-white/95 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+                className="inline-flex w-full max-w-[270px] items-center justify-center gap-2 rounded-full border border-slate-300/90 bg-white/95 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md sm:w-auto sm:max-w-none"
               >
                 <Globe size={15} className="text-indigo-600" />
                 Web Showcase
@@ -487,7 +487,7 @@ export default function Header() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="mt-8 grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-6 text-left sm:grid-cols-3"
+              className="mt-7 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-5 text-left sm:mt-8 sm:grid-cols-3 sm:gap-3 sm:pt-6"
             >
               <div className="group relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/70 via-white to-white p-3.5 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_14px_30px_-10px_rgba(16,185,129,0.35)]">
                 <div

@@ -1,3 +1,4 @@
+import { buildPageMetadata, SITE_NAME, SITE_URL } from "@/app/components/utils/seo";
 import { PRODUCT_PORTFOLIO } from "@/app/platforms/productsData";
 import {
   ArrowLeft,
@@ -71,13 +72,20 @@ export async function generateMetadata({
   const product = PRODUCT_PORTFOLIO.find((p) => p.slug === slug);
 
   if (!product) {
-    return { title: "Product Not Found | TechSahayata" };
+    return buildPageMetadata({
+      title: "Product Not Found | TechSahayata",
+      description: "The requested TechSahayata platform could not be found.",
+      path: `/platforms/${slug}`,
+      noIndex: true,
+    });
   }
 
-  return {
+  return buildPageMetadata({
     title: `${product.name} | TechSahayata Products`,
     description: product.description,
-  };
+    path: `/platforms/${slug}`,
+    keywords: [product.name, "TechSahayata", "SaaS Platform"],
+  });
 }
 
 export default async function ProductDetailPage({

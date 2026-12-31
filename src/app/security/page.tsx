@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "../components/utils/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Security & Compliance | Data Protection | TechSahayata",
+  description:
+    "Learn about TechSahayata's end-to-end encryption, data protection architecture, and compliance standards across our SaaS platforms.",
+  path: "/security",
+  keywords: ["TechSahayata Security", "Data Protection", "Compliance", "Encryption"],
+});
+
 export default function SecurityPage() {
   return (
     <main className="w-full min-h-screen bg-white">

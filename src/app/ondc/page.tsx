@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "../components/utils/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "ONDC Integration | Seller & Buyer Solutions | TechSahayata",
+  description:
+    "Open Network for Digital Commerce (ONDC) seller onboarding, buyer marketplace solutions, and scalable e-commerce integrations by TechSahayata.",
+  path: "/ondc",
+  keywords: ["ONDC Integration", "ONDC Seller", "ONDC Buyer", "TechSahayata"],
+});
+
 export default function ONDCPage() {
   return (
     <main className="w-full min-h-screen bg-white">

@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "../../components/utils/seo";
 import TagNav from "./TagNav";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "VaOm | Vendor & Order Management System | TechSahayata",
+  description:
+    "Streamline vendor management and order processing with VaOm by TechSahayata for efficiency, transparency, and operational control.",
+  path: "/platforms/vaom",
+  keywords: ["VaOm", "Vendor Management", "Order Management", "TechSahayata"],
+});
 
 export default function VaOmPage() {
   return (

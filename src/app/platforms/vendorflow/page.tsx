@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "../../components/utils/seo";
 import VendorFlowArchitectureAndStack from "../../components/Products/VendorFlow/VendorFlowArchitectureAndStack";
 import VendorFlowFaqAndCta from "../../components/Products/VendorFlow/VendorFlowFaqAndCta";
 import VendorFlowHero from "../../components/Products/VendorFlow/VendorFlowHero";
@@ -9,11 +10,13 @@ import VendorFlowSubNav from "../../components/Products/VendorFlow/VendorFlowSub
 import VendorFlowTeams from "../../components/Products/VendorFlow/VendorFlowTeams";
 import VendorOnboardingFlow from "../../components/Products/VendorFlow/VendorOnboardingFlow";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "VendorFlow | Vendor Onboarding & Workflow Automation | TechSahayata",
   description:
     "Transform vendor onboarding and document approvals with configurable workflows, OCR email processing, multi-level approvals, and webhook automation.",
-};
+  path: "/platforms/vendorflow",
+  keywords: ["VendorFlow", "Vendor Onboarding", "Workflow Automation", "OCR", "TechSahayata"],
+});
 
 export default function VendorFlowPage() {
   return (
