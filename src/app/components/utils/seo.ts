@@ -13,7 +13,7 @@ export interface SeoImage {
 }
 
 export const DEFAULT_OG_IMAGE: SeoImage = {
-  url: "/assets/techsahayata-logo.png",
+  url: "/opengraph-image",
   width: 1200,
   height: 630,
   alt: "TechSahayata — AI-Native SaaS Platforms & Custom Websites",
