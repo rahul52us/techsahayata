@@ -9,13 +9,15 @@ export interface SeoImage {
   width?: number;
   height?: number;
   alt?: string;
+  type?: string;
 }
 
 export const DEFAULT_OG_IMAGE: SeoImage = {
-  url: "/opengraph-image",
+  url: "/assets/techsahayata-logo.png",
   width: 1200,
   height: 630,
   alt: "TechSahayata — AI-Native SaaS Platforms & Custom Websites",
+  type: "image/png",
 };
 
 interface BuildPageMetadataOptions {
@@ -46,6 +48,7 @@ export function buildPageMetadata({
     width: image.width ?? 1200,
     height: image.height ?? 630,
     alt: image.alt ?? title,
+    ...(image.type ? { type: image.type } : {}),
   };
 
   return {
